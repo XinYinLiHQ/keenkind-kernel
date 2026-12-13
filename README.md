@@ -1,5 +1,9 @@
 # KeenKind Kernel
 
+[![Go checks](https://github.com/XinYinLiHQ/keenkind-kernel/actions/workflows/test.yml/badge.svg)](https://github.com/XinYinLiHQ/keenkind-kernel/actions/workflows/test.yml) · [Contributing · 贡献指南](CONTRIBUTING.md)
+
+KeenKind Kernel 提供四个只依赖 Go 标准库的独立模块，覆盖本地 AI Agent 的通信、流式输出、文本定位和插件协议。
+
 Go libraries for local AI agent hosts and plugins. All four packages use only the Go standard library. The desktop client, model services and full agent loop are outside this repository.
 
 ## Packages · 模块
