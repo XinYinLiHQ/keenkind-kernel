@@ -2,9 +2,19 @@
 
 [![Go checks](https://github.com/XinYinLiHQ/keenkind-kernel/actions/workflows/test.yml/badge.svg)](https://github.com/XinYinLiHQ/keenkind-kernel/actions/workflows/test.yml) · [Contributing · 贡献指南](CONTRIBUTING.md)
 
-KeenKind Kernel 提供四个只依赖 Go 标准库的独立模块，覆盖本地 AI Agent 的通信、流式输出、文本定位和插件协议。
+[![License: Apache 2.0](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE)
 
-Go libraries for local AI agent hosts and plugins. All four packages use only the Go standard library. The desktop client, model services and full agent loop are outside this repository.
+KeenKind Kernel is a collection of open-source Go libraries for developers building local AI agents, editor integrations and plugins. Each package works independently and uses only the Go standard library.
+
+We built these libraries to solve everyday problems in the KeenKind desktop app. When a model streams a response, `stream` delivers the first piece immediately and groups later updates. When a tool reports a byte offset in a file, `textpos` converts it to the line and column an editor can display. You can use either package without running KeenKind or connecting to a model service.
+
+## 开源介绍
+
+KeenKind Kernel 是从 KeenKind 桌面客户端中提取的 Go 开源组件，面向开发本地 AI Agent、编辑器和插件的开发者。每个模块都可以单独使用，只依赖 Go 标准库。
+
+我们希望开发者能直接复用客户端中处理通信和文本的代码。例如，接入流式回答时，可以用 `stream` 立即显示首段文字，再合并密集的后续更新。给编辑器标注代码位置时，可以用 `textpos` 把字节偏移转换成行列坐标，让中文和 Emoji 后面的标注也能准确定位。
+
+首批开源范围包括以下四个模块、命令行工具、插件示例和测试。桌面界面、完整的 Agent 执行循环和商业服务不在本仓库内。
 
 ## Packages · 模块
 
@@ -40,3 +50,9 @@ Run `go run ./examples/plugin-echo`. Send the following line on standard input a
 示例会先报告进度，再返回 `Hello`。查看 [插件实现](examples/plugin-echo/main.go) 了解如何注册工具和声明文件影响。
 
 Run `go test -bench . -benchmem ./...` to benchmark the packages locally.
+
+## License · 开源许可
+
+The code in this repository is licensed under the [Apache License 2.0](LICENSE).
+
+本仓库代码采用 [Apache License 2.0](LICENSE) 开源。欢迎通过 [贡献指南](CONTRIBUTING.md) 了解如何反馈问题、提交改进和分享性能测试结果。
